@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Miles Strategic Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0C1B2E; --navy-mid: #152540; --navy-lt: #1E324F;
+    --gold: #B89040; --gold-lt: #C9A84C;
+    --steel: #2A7FAF; --steel-lt: #3A9FD4;
+    --cream: #F5F4F0; --cream-dk: #EAE8E1;
+    --white: #FFFFFF;
+    --text-dim: rgba(255,255,255,0.82); --text-med: rgba(255,255,255,0.80);
+    --dark-text: #111928; --mid-text: #4A5568;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Barlow', sans-serif;
+    --font-cond: 'Barlow Condensed', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); background: var(--cream); color: var(--dark-text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: space-between; padding: 0 20px; height: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo-box {
+    border: 1.5px solid rgba(255,255,255,0.75); padding: 5px 10px;
+    display: flex; flex-direction: column;
+  }
+  .nav-logo-city { font-family: var(--font-serif); font-size: 13px; font-weight: 400; color: var(--white); line-height: 1.1; }
+  .nav-logo-miles { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.1; }
+  .hamburger {
+    background: none; border: none; cursor: pointer; padding: 6px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .hamburger span { display: block; width: 20px; height: 2px; background: var(--white); transition: transform 0.25s, opacity 0.25s; transform-origin: center; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 998;
+    background: var(--navy); flex-direction: column;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-cond); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+    color: var(--text-med); padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center; padding-top: 60px;
+  }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: rgba(12,27,46,0.88);
+  }
+  .hero-bg-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    filter: grayscale(100%) brightness(0.7);
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 60px 24px 80px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-cond); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--gold); }
+  .hero-heading {
+    font-family: var(--font-serif); font-size: 42px; font-weight: 700;
+    color: var(--white); line-height: 1.1; margin-bottom: 24px;
+  }
+  .hero-heading em { color: var(--text-med); font-style: italic; font-weight: 400; }
+  .hero-sub {
+    font-size: 15px; color: var(--text-dim); line-height: 1.75;
+    border-left: 2px solid var(--gold); padding-left: 16px;
+    margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; flex-direction: column; gap: 12px; }
+  .btn-primary {
+    font-family: var(--font-cond); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 15px 24px; cursor: pointer;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .btn-outline {
+    font-family: var(--font-cond); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.85); padding: 15px 24px;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .hero-stats { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+  .hero-stat-card {
+    background: rgba(21,37,64,0.85); border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px;
+  }
+  .hero-stat-val { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+  .hero-stat-val span { color: var(--gold); }
+  .hero-stat-label { font-family: var(--font-cond); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+
+  /* STATS BAR */
+  #stats { background: var(--navy-mid); display: grid; grid-template-columns: 1fr 1fr; }
+  .stat-item { padding: 24px 20px; border-right: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .stat-item:nth-child(2n) { border-right: none; }
+  .stat-num { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 6px; }
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-family: var(--font-cond); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+
+  /* SHARED */
+  .section-eyebrow { font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .section-title { font-family: var(--font-serif); font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--dark-text); margin-bottom: 20px; }
+  .section-title-dark { color: var(--white); }
+
+  /* WHAT WE DO */
+  #what-we-do { background: var(--white); padding: 64px 0; }
+  .section-pad { padding: 0 24px; }
+  .section-body { font-size: 15px; color: var(--mid-text); line-height: 1.78; margin-bottom: 32px; }
+  .pillar { border-top: 1px solid rgba(0,0,0,0.09); padding: 20px 0; }
+  .pillar:last-child { border-bottom: 1px solid rgba(0,0,0,0.09); }
+  .pillar-title { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--dark-text); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+  .pillar-title::before { content: ''; width: 7px; height: 7px; background: var(--gold); flex-shrink: 0; }
+  .pillar-body { font-size: 14px; color: var(--mid-text); line-height: 1.75; padding-left: 15px; }
+
+  /* EXPERTISE */
+  #expertise { background: var(--cream); padding: 64px 0; }
+  .accordion-item { background: var(--white); margin-bottom: 2px; border: 1px solid rgba(0,0,0,0.06); }
+  .accordion-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; cursor: pointer; }
+  .accordion-title { font-family: var(--font-cond); font-size: 16px; font-weight: 600; color: var(--navy); letter-spacing: 0.03em; }
+  .accordion-item.open .accordion-title { color: var(--steel); }
+  .accordion-chevron { font-size: 16px; color: var(--steel); transition: transform 0.25s; }
+  .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .accordion-item.open .accordion-body { max-height: 400px; }
+  .accordion-body-inner { padding: 0 20px 20px; font-size: 14px; color: var(--mid-text); line-height: 1.78; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 16px; }
+
+  /* CEO QUOTE */
+  #ceo-quote { background: var(--navy); padding: 64px 24px; }
+  .quote-text { font-family: var(--font-serif); font-size: 17px; font-weight: 400; font-style: italic; color: var(--white); line-height: 1.65; margin-bottom: 28px; }
+  .quote-attr { display: flex; align-items: center; gap: 12px; }
+  .quote-line { width: 28px; height: 1.5px; background: var(--gold); }
+  .quote-name { font-family: var(--font-cond); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .quote-role { font-family: var(--font-cond); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-top: 2px; }
+
+  /* ABOUT */
+  #about { background: var(--white); padding: 64px 0; }
+  .about-pillar { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .about-pillar:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .about-pillar-title { font-family: var(--font-cond); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+  .about-pillar-body { font-size: 14px; color: var(--mid-text); line-height: 1.75; }
+
+  /* LEADERSHIP */
+  #leadership { background: var(--cream); padding: 64px 0; }
+  .leadership-intro { font-size: 14px; color: var(--mid-text); line-height: 1.75; margin-bottom: 8px; }
+  .leadership-sub { font-size: 13px; color: var(--mid-text); line-height: 1.7; margin-bottom: 40px; }
+  .leader-card {
+    background: var(--white); padding: 20px;
+    border-top: 3px solid var(--navy); margin-bottom: 12px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .leader-photo {
+    width: 60px; height: 60px; border-radius: 50%; background: var(--navy-mid);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: var(--font-cond); font-size: 14px; font-weight: 700; color: var(--white);
+  }
+  .leader-name { font-family: var(--font-cond); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-bottom: 2px; }
+  .leader-title-tag { font-family: var(--font-cond); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .leader-spec { font-family: var(--font-cond); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid-text); margin-bottom: 8px; }
+  .leader-bullets { list-style: none; }
+  .leader-bullets li { font-size: 12px; color: var(--mid-text); line-height: 1.6; padding: 1px 0; display: flex; gap: 6px; align-items: flex-start; }
+  .leader-bullets li::before { content: ''; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+  /* PARTNERS */
+  #partners { background: var(--white); padding: 56px 0; }
+  .partners-label { font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid-text); text-align: center; margin-bottom: 20px; }
+  .partners-intro { font-size: 14px; color: var(--mid-text); line-height: 1.75; text-align: center; margin-bottom: 32px; padding: 0 24px; }
+  .partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(0,0,0,0.06); }
+  .partner-cell { background: var(--white); padding: 28px 16px; display: flex; align-items: center; justify-content: center; }
+  .partner-name { font-family: var(--font-serif); font-size: 16px; font-weight: 500; color: var(--navy); opacity: 0.65; text-align: center; }
+
+  /* TIMELINE */
+  #timeline { background: var(--cream); padding: 64px 0; }
+  .timeline-intro { font-size: 14px; color: var(--mid-text); line-height: 1.75; margin-bottom: 36px; }
+  .timeline-entry { background: var(--white); padding: 24px; margin-bottom: 2px; }
+  .timeline-year { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .timeline-desc { font-size: 14px; color: var(--mid-text); line-height: 1.75; }
+
+  /* CONTACT */
+  #contact { background: var(--navy); padding: 64px 0; }
+  .contact-heading { font-family: var(--font-serif); font-size: 34px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+  .contact-body { font-size: 15px; color: var(--text-dim); line-height: 1.78; margin-bottom: 32px; }
+  .contact-detail { margin-bottom: 20px; }
+  .contact-detail-label { font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .contact-detail-val { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+  .contact-detail-val a { color: var(--text-dim); text-decoration: none; }
+  .contact-inquiry { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .contact-inquiry:last-child { border-bottom: none; }
+  .contact-inquiry-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .contact-inquiry-body { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+  .contact-inquiry-body a { color: var(--gold); text-decoration: none; }
+  .social-links { display: flex; gap: 10px; margin-top: 24px; }
+  .social-link { width: 38px; height: 38px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--white); font-size: 14px; }
+
+  /* NEWSLETTER */
+  #newsletter { background: var(--navy-mid); border-top: 1px solid rgba(255,255,255,0.06); padding: 48px 24px; }
+  .newsletter-text { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 20px; text-align: center; }
+  .newsletter-form { display: flex; }
+  .newsletter-input { flex: 1; padding: 13px 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--white); font-size: 14px; outline: none; }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
+  .newsletter-btn { font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--steel); color: var(--white); border: none; padding: 13px 20px; cursor: pointer; }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding: 24px; text-align: center; }
+  .footer-copy { font-family: var(--font-cond); font-size: 12px; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 10px; }
+  .footer-copy strong { color: var(--white); }
+  .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { font-family: var(--font-cond); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-box">
+      <span class="nav-logo-city">City</span>
+      <span class="nav-logo-miles">Miles</span>
+    </div>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#hero">Home</a>
+  <a href="#what-we-do">What We Do</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+  <a href="mailto:info@city-miles.com">Investor Inquiries</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80&auto=format&fit=crop" alt="Industrial real estate">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Diverse Demographic Insights Fund</div>
+    <h1 class="hero-heading">Robust.<br>Consistent.<br><em>Resilient.</em></h1>
+    <p class="hero-sub">A strategy focused on the real estate assets that feed America — manufacturing, distribution, and logistics industrial assets in the food industry.</p>
+    <div class="hero-ctas">
+      <a href="#what-we-do" class="btn-primary">Explore the Strategy</a>
+      <a href="#contact" class="btn-outline">Investor Relations</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat-card">
+        <div class="hero-stat-val">$1.56<span> T</span></div>
+        <div class="hero-stat-label">CPG Industry Revenue — 2021</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-val">4.1<span>%</span></div>
+        <div class="hero-stat-label">Expected CPG CAGR 2021–2028</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="stat-item"><div class="stat-num">$1.56<span>T</span></div><div class="stat-label">CPG Industry Revenue</div></div>
+  <div class="stat-item"><div class="stat-num">4.1<span>%</span></div><div class="stat-label">CPG CAGR 2021–2028</div></div>
+  <div class="stat-item"><div class="stat-num">50<span>+</span></div><div class="stat-label">US & Canadian MSAs</div></div>
+  <div class="stat-item"><div class="stat-num">$800<span>M+</span></div><div class="stat-label">Annual AUA</div></div>
+</section>
+
+<section id="what-we-do">
+  <div class="section-pad">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">An Intelligent Investment Opportunity</h2>
+    <p class="section-body">City Miles focuses on Value-Add and Core Plus food-grade industrial assets. Our leadership team has a long track record of implementing forward-thinking, innovative portfolio optimization strategies that accelerate ROI and market share.</p>
+    <div class="pillar"><div class="pillar-title">Holistic Expertise</div><div class="pillar-body">From market analysis and acquisition strategy to tenant/owner negotiation and investment underwriting, our team has decades of experience working with Global 1000 enterprises, corporate development, public agency/municipal, and investor communities.</div></div>
+    <div class="pillar"><div class="pillar-title">Market Diversity</div><div class="pillar-body">Geographic positioning focused on top 25 US MSAs with 20%+ diverse demographic make-up. Diverse demographic insights are critical to identifying tenant pools for workforce forecasting, MSA consumption, growth modeling, and associated asset appreciation.</div></div>
+    <div class="pillar"><div class="pillar-title">ESG at Our Core</div><div class="pillar-body">City Miles is a 100% BIPOC-owned fund and has committed to a 40% minority-owned business participation program on all construction, professional services and maintenance contracts.</div></div>
+    <div class="pillar"><div class="pillar-title">Strong Yield &amp; Mitigated Risk</div><div class="pillar-body">With an average of only 1% of available real estate categorized as move-in-ready for food/bev tenants, City Miles leverages a national network of industrial space occupiers to reposition Class B and C assets into valuable food-grade facilities.</div></div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="section-pad">
+    <div class="section-eyebrow">Expertise</div>
+    <h2 class="section-title">Expertise. At Scale.</h2>
+  </div>
+  <div style="padding: 0 24px;">
+    <div class="accordion-item open" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">$1+ Billion</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">City Miles' senior leadership team has advised on over $1B of institutional real estate deals on behalf of food manufacturers, logistics firms, government agencies, and corporate developers.</div></div>
+    </div>
+    <div class="accordion-item" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">Fund Efficiencies</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">Having a proven back office and acquisitions team will allow CMDFI to better manage fund expenses and shorten capital deployment window.</div></div>
+    </div>
+    <div class="accordion-item" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">50+ MSAs</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">By assisting a diverse array of clients with market analysis, consultancy, and/or transactions in over 50 US and Canadian MSAs, our team has developed a holistic understanding of real estate needs across the continent.</div></div>
+    </div>
+    <div class="accordion-item" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">3 Continents</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">Our team has experience advising corporations across the United States, Mexico, Canada, Europe, and Asia on business-critical real estate matters, giving us an invaluable global perspective.</div></div>
+    </div>
+    <div class="accordion-item" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">Vertical Integration</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">Having been engaged as fully outsourced corporate real estate department, acquisition team, and strategic advisors for mid-cap to Global 1000 food manufacturers, our team is well versed in all aspects of a portfolio's life cycle.</div></div>
+    </div>
+    <div class="accordion-item" data-accordion>
+      <div class="accordion-header"><span class="accordion-title">$800M+ Annual AUA</span><span class="accordion-chevron">&#8964;</span></div>
+      <div class="accordion-body"><div class="accordion-body-inner">Through its multi-year consulting engagement, DEODATE surpasses $800M in assets under advisory.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ceo-quote">
+  <p class="quote-text">"We built this fund to address a tremendous gap in the food-grade industry. Our diverse, data-backed expertise is creating revenue-rich opportunities for investors and tenants alike. From an operational standpoint, we've been tremendously successful, working with (and negotiating against) some of the largest corporations and funds in the world, by leveling the playing field for food companies like nobody else can."</p>
+  <div class="quote-attr">
+    <div class="quote-line"></div>
+    <div><div class="quote-name">Rodrigo Gonzalez</div><div class="quote-role">Founder &amp; CEO</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-pad">
+    <div class="section-eyebrow">About Us</div>
+    <h2 class="section-title">Built on Depth.</h2>
+    <div class="about-pillar"><div class="about-pillar-title">Experience Anchored in Strategy</div><div class="about-pillar-body">For the last decade, fund CEO/CIO has led one of the highest-performing boutique management consulting firms focused strictly on corporate real estate and real estate strategy.</div></div>
+    <div class="about-pillar"><div class="about-pillar-title">Tenant Demand-Driven Focus</div><div class="about-pillar-body">CMDFI is laser focused on food-grade industrial assets large in part due to confirmed demand from food industry tenants City Miles senior executives have been advising for the last decade.</div></div>
+    <div class="about-pillar"><div class="about-pillar-title">Nimble, Proactive, and Gritty</div><div class="about-pillar-body">Senior team members have been advising food manufacturers and other clients in sourcing operating assets in competition with some of the largest funds in the world.</div></div>
+    <div class="about-pillar"><div class="about-pillar-title">Creativity and Implementation</div><div class="about-pillar-body">Senior team members have advised public agencies on excess land utilization and use, corporate developers on market analysis and acquisition strategy, and Global 500 logistics companies' portfolio strategy.</div></div>
+    <div class="about-pillar"><div class="about-pillar-title">Pipeline-Centric</div><div class="about-pillar-body">City Miles is uniquely positioned to quickly and efficiently source, underwrite, and invest due to the team's extensive experience working with national developers, food and beverage companies, and large corporations in site selection and pipeline strategy.</div></div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="section-pad">
+    <div class="section-eyebrow">Leadership</div>
+    <h2 class="section-title">The Team</h2>
+    <p class="leadership-intro">City Miles is led by a diverse team of real estate professionals with unique 360° experience in food grade industrial real estate strategy.</p>
+    <p class="leadership-sub">The team is actively part of the DEODATE team and will be augmented by the onboarding of strategic executives within Capital markets, acquisitions, leasing, accounting, facilities and property management.</p>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+    <div class="leader-card"><div class="leader-photo">--</div><div><div class="leader-name">Team Member</div><div class="leader-title-tag">[Title TBD]</div><div class="leader-spec">[Specialty TBD]</div><ul class="leader-bullets"><li>Details to be confirmed</li></ul></div></div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="partners-label">City Miles Outsourced Team</div>
+  <p class="partners-intro">City Miles has retained nationally recognized firms to assist in critical legal, accounting, marketing, reporting and investor management, and compliance.</p>
+  <div class="partners-grid">
+    <div class="partner-cell"><div class="partner-name">Pillsbury</div></div>
+    <div class="partner-cell"><div class="partner-name">Weaver</div></div>
+    <div class="partner-cell"><div class="partner-name">Carta</div></div>
+    <div class="partner-cell"><div class="partner-name">Anchored Global Office</div></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-pad">
+    <div class="section-eyebrow">Our History</div>
+    <h2 class="section-title">The Evolution of City Miles</h2>
+    <p class="timeline-intro">Built from a 360° understanding of real estate on a global scale.</p>
+  </div>
+  <div style="padding: 0 24px;">
+    <div class="timeline-entry"><div class="timeline-year">2008</div><div class="timeline-desc">Rodrigo Gonzalez joins P&amp;A, a boutique management consulting firm advising government agencies in California.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2013</div><div class="timeline-desc">Rodrigo Gonzalez launches DEODATE Corporation to meet gap between commercial real estate brokerages and real estate consulting firms.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2015</div><div class="timeline-desc">DEODATE beats out national consulting, architecture and brokerage teams for the State of California DGS, Exposition Park Real Estate Strategy RFP.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2017</div><div class="timeline-desc">DEODATE begins advising clients in transactional strategy and food/bev clients in full outsourced corporate real estate capacities.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2018</div><div class="timeline-desc">DEODATE secures one of the largest SoCal leases of 2018 for national food manufacturer. Leads expansion for food companies in TN, VA, and GA.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2019</div><div class="timeline-desc">Rodrigo Gonzalez engages PWSP to form City Miles Strategic Capital, LLC as client demand for food grade industrial facilities grows.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2020</div><div class="timeline-desc">DEODATE adds east coast government and Global 1000 clients to its roster.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2021</div><div class="timeline-desc">DEODATE selected as real estate strategy team to 12-campus LACCD network. Onboards largest logistics company in the world to client roster.</div></div>
+    <div class="timeline-entry"><div class="timeline-year">2022</div><div class="timeline-desc">City Miles officially launches fundraising efforts. Rodrigo nominated as LABJ CRE Brokerage Executive of the Year.</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-pad">
+    <div class="section-eyebrow" style="color:rgba(184,144,64,0.8);">Contact</div>
+    <h2 class="contact-heading">Let's Connect</h2>
+    <p class="contact-body">For investor relations, media inquiries, or general questions, reach out directly.</p>
+    <div class="contact-detail"><div class="contact-detail-label">Address</div><div class="contact-detail-val">975 Fair Oaks Ave., 2nd Floor<br>Pasadena, CA 91105</div></div>
+    <div class="contact-detail"><div class="contact-detail-label">Email</div><div class="contact-detail-val"><a href="mailto:info@city-miles.com">info@city-miles.com</a></div></div>
+    <div class="contact-inquiry"><div class="contact-inquiry-title">Investor Relations</div><div class="contact-inquiry-body">For client questions or to reach an investor relations representative: <a href="mailto:info@city-miles.com">Contact Us</a></div></div>
+    <div class="contact-inquiry"><div class="contact-inquiry-title">Media Relations</div><div class="contact-inquiry-body">For media inquiries: <a href="mailto:info@city-miles.com">Contact Us</a></div></div>
+    <div class="contact-inquiry"><div class="contact-inquiry-title">Other Inquiries</div><div class="contact-inquiry-body">For general inquiries: <a href="mailto:info@city-miles.com">Contact Us</a></div></div>
+    <div class="social-links"><a href="#" class="social-link">in</a></div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <p class="newsletter-text">Join our newsletter to stay on top of the latest City Miles news and industrial real estate insights.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© Copyright <strong>City Miles</strong>. All Rights Reserved.</div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#what-we-do">What We Do</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('[data-accordion]').forEach(item => {
+    item.querySelector('.accordion-header').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('[data-accordion]').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
